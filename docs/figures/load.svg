@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 450" width="1200" height="450" role="img" aria-labelledby="title desc">
+  <title id="title">The first array element, from memory to register 5</title>
+  <desc id="desc">At PC 0x14, lw r5,0(r3) reads the base address 16 from r3. The ALU adds zero, so byte address 16 selects word 4, which contains 7. The rising edge stores 7 in r5.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#5de2bf"/>
+    </marker>
+    <style>
+      text{font-family:'DejaVu Sans',Arial,sans-serif;fill:#edf5ff}
+      .mono{font-family:'DejaVu Sans Mono',monospace}
+      .dim{fill:#aec2d5;font-size:18px}
+      .label{font-size:16px;font-weight:bold;letter-spacing:2px;fill:#5de2bf}
+      .value{font-size:23px;font-weight:bold}
+      .box{fill:#182b3f;stroke:#3a526a;stroke-width:1.5}
+      .wire{fill:none;stroke:#5de2bf;stroke-width:3;marker-end:url(#arrow)}
+      .accent{fill:#ffca85}
+    </style>
+  </defs>
+  <rect width="1200" height="450" rx="18" fill="#0e1c2d"/>
+  <text x="38" y="42" class="label">MIPS-32   /   ARRAY SUM   /   STEP 06</text>
+  <text x="38" y="97" class="mono" font-size="40" font-weight="bold">lw r5, 0(r3)</text>
+  <text x="1160" y="49" text-anchor="end" class="mono dim">PC  0x14     ·     WORD  0x8c650000</text>
+  <text x="1160" y="94" text-anchor="end" font-size="24">How does address 16 become the value 7?</text>
+  <path d="M38 125H1162" stroke="#344960" stroke-width="2"/>
+  <g text-anchor="middle">
+    <rect x="38" y="157" width="218" height="77" rx="10" class="box"/>
+    <text x="147" y="186" class="dim">Register file</text>
+    <text x="147" y="216" class="mono value">r3 = 16</text>
+    <rect x="38" y="257" width="218" height="77" rx="10" class="box"/>
+    <text x="147" y="286" class="dim">Signed offset</text>
+    <text x="147" y="316" class="mono value">0</text>
+    <path d="M256 196H335 M256 296H335" class="wire"/>
+    <rect x="338" y="157" width="207" height="177" rx="10" class="box"/>
+    <text x="441" y="198" class="label">ALU</text>
+    <text x="441" y="253" class="mono value">16 + 0</text>
+    <text x="441" y="302" class="dim">Byte address 16</text>
+    <path d="M545 246H622" class="wire"/>
+    <rect x="625" y="157" width="226" height="177" rx="10" class="box"/>
+    <text x="738" y="198" class="label">DATA MEMORY</text>
+    <text x="738" y="253" class="mono value">dmem[4]</text>
+    <text x="738" y="302" class="dim">16 ÷ 4 = word 4</text>
+    <path d="M851 246H933" class="wire"/>
+    <text x="892" y="230" class="mono value accent">7</text>
+    <rect x="936" y="157" width="226" height="177" rx="10" fill="#302b2a" stroke="#ffca85" stroke-width="2"/>
+    <text x="1049" y="198" class="label accent">RISING EDGE</text>
+    <text x="1049" y="253" class="mono value accent">r5 ← 7</text>
+    <text x="1049" y="302" class="dim">PC ← 0x18</text>
+  </g>
+  <path d="M38 367H1162" stroke="#344960" stroke-width="2"/>
+  <text x="38" y="413" class="label">NEXT CYCLE</text>
+  <text x="240" y="414" class="mono" font-size="22">add r1, r1, r5</text>
+  <text x="1162" y="414" class="dim" text-anchor="end">The register file now supplies 7 to the adder.</text>
+</svg>
