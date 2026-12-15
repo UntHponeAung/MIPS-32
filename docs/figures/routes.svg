@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620" role="img" aria-labelledby="title desc">
+ <title id="title">Register, ALU and memory data paths</title>
+ <desc id="desc">Register A feeds ALU input A. The other ALU input selects register B or the immediate. The ALU result supplies the memory address and one writeback input. The other writeback input is the memory read. Register B also supplies store data. The mux output returns to the register file.</desc>
+ <defs>
+  <marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#63e2bd"/></marker>
+  <marker id="alt" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" fill="#ffbf79"/></marker>
+  <style>
+  text{font-family:"DejaVu Sans",sans-serif;font-size:19px;fill:#edf5ff}
+  .name{font-weight:700;font-size:22px}
+  .wire{stroke:#63e2bd;stroke-width:3;fill:none;marker-end:url(#arr)}
+  .fork{stroke:#ffbf79;stroke-width:3;fill:none;marker-end:url(#alt)}
+  .block{fill:#192e43;stroke:#53708c;stroke-width:1.5}
+  .signal{font:18px "DejaVu Sans Mono",monospace;fill:#a6edda}
+  .orange{fill:#ffbf79}
+  .muted{fill:#b7c8d9}
+  </style>
+ </defs>
+ <rect width="1200" height="620" fill="#0e1c2d" rx="16"/>
+ <text x="40" y="48" font-size="26" font-weight="bold">Where do the two register values go?</text>
+ <text x="1160" y="48" text-anchor="end" class="signal">DATA PATHS   /   AFTER DECODE</text>
+ <path d="M40 74H1160" stroke="#334f69" stroke-width="2"/>
+ <g text-anchor="middle">
+  <rect x="40" y="145" width="189" height="188" rx="11" class="block"/>
+  <text x="135" y="198" class="name">Register file</text>
+  <text x="135" y="239" class="muted">rs → read 1</text>
+  <text x="135" y="273" class="muted">rt → read 2</text>
+  <path d="M229 176H541" class="wire"/>
+  <text x="385" y="157" class="signal">a</text>
+  <path d="M229 293H343" class="wire"/>
+  <text x="282" y="274" class="signal">reg_b</text>
+  <circle cx="272" cy="293" r="5" fill="#ffbf79"/>
+  <path d="M272 293V441H862V353" class="fork"/>
+  <text x="645" y="471" class="signal orange">reg_b → store data</text>
+  <rect x="346" y="261" width="115" height="116" rx="14" class="block"/>
+  <text x="406" y="324" class="name">MUX</text>
+  <text x="362" y="299" class="signal">0</text>
+  <text x="362" y="355" class="signal">1</text>
+  <text x="404" y="243" class="signal">alu_src</text>
+  <path d="M305 350H343" class="wire"/>
+  <text x="293" y="408" text-anchor="start" class="signal">immediate</text>
+  <path d="M301 383V350H311" fill="none" stroke="#63e2bd" stroke-width="3"/>
+  <path d="M461 318H541" class="wire"/>
+  <rect x="544" y="136" width="135" height="224" rx="11" class="block"/>
+  <text x="566" y="182" class="signal">A</text>
+  <text x="566" y="324" class="signal">B</text>
+  <text x="612" y="250" class="name">ALU</text>
+  <text x="612" y="116" class="signal">alu_ctrl</text>
+  <path d="M679 226H762" class="wire"/>
+  <text x="722" y="257" class="signal">addr</text>
+  <path d="M720 226V135H1012V210H1042" class="wire"/>
+  <text x="865" y="119" class="signal">alu_result</text>
+  <circle cx="720" cy="226" r="5" fill="#63e2bd"/>
+  <rect x="765" y="185" width="194" height="165" rx="11" class="block"/>
+  <text x="862" y="238" class="name">Data memory</text>
+  <text x="862" y="278" class="signal">mem_read</text>
+  <text x="862" y="311" class="signal orange">mem_write</text>
+  <path d="M959 296H1042" class="wire"/>
+  <text x="1002" y="334" class="signal">data</text>
+  <rect x="1045" y="177" width="115" height="152" rx="14" class="block"/>
+  <text x="1105" y="260" class="name">MUX</text>
+  <text x="1061" y="216" class="signal">0</text>
+  <text x="1061" y="302" class="signal">1</text>
+  <text x="1101" y="159" class="signal">mem_to_reg</text>
+  <path d="M1103 329V521H135V336" class="wire"/>
+  <text x="915" y="505" class="signal">write_data</text>
+ </g>
+ <text x="40" y="583" class="muted">Only an enabled write changes the register file. A store sends reg_b directly to memory instead.</text>
+</svg>
