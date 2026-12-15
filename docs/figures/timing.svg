@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1150" height="596" viewBox="0 0 1150 596" role="img" aria-labelledby="title desc">
+  <title id="title">The load and add in array_sum.vcd</title>
+  <desc id="desc">The rising edge at 65 ns writes 7 into r5. Ten nanoseconds later, the add writes 7 into r1.</desc>
+  <style>
+    text{font-family:"DejaVu Sans Mono",monospace;font-size:19px;fill:#c6d8ea}
+    .heading{font:bold 27px 'DejaVu Sans',sans-serif;fill:#f4f8ff}
+    .note{font:19px 'DejaVu Sans',sans-serif;fill:#c6d8ea}
+    .edge{fill:#ffcc89;font-weight:bold}
+    .label{fill:#5de2bf;font-weight:bold}
+  </style>
+  <rect width="1150" height="596" rx="16" fill="#0e1c2d"/>
+  <text x="30" y="48" class="heading">One load, one add, two rising edges</text>
+  <text x="1118" y="46" text-anchor="end" class="label">array_sum.vcd  /  time in ns</text>
+  <path d="M244 100V485" stroke="#3a526a" stroke-dasharray="5 5"/>
+  <text x="244" y="88" text-anchor="middle" class="">45</text>
+  <path d="M414 100V485" stroke="#3a526a" stroke-dasharray="5 5"/>
+  <text x="414" y="88" text-anchor="middle" class="">55</text>
+  <path d="M584 100V485" stroke="#3a526a" stroke-dasharray="5 5"/>
+  <text x="584" y="88" text-anchor="middle" class="edge">65</text>
+  <path d="M754 100V485" stroke="#3a526a" stroke-dasharray="5 5"/>
+  <text x="754" y="88" text-anchor="middle" class="edge">75</text>
+  <path d="M924 100V485" stroke="#3a526a" stroke-dasharray="5 5"/>
+  <text x="924" y="88" text-anchor="middle" class="">85</text>
+  <path d="M1094 100V485" stroke="#3a526a" stroke-dasharray="5 5"/>
+  <text x="1094" y="88" text-anchor="middle" class="">95</text>
+  <text x="30" y="136">clk</text>
+  <path d="M244 143 V117 H329 V143 H414 V117 H499 V143 H584 V117 H669 V143 H754 V117 H839 V143 H924 V117 H1009 V143 H1094" fill="none" stroke="#5de2bf" stroke-width="3"/>
+  <text x="30" y="190">pc</text>
+  <path d="M244 184 l9 -18 H405 l9 18 -9 18 H253 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="329" y="191" text-anchor="middle" class="">0x10</text>
+  <path d="M414 184 l9 -18 H575 l9 18 -9 18 H423 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="499" y="191" text-anchor="middle" class="">0x14</text>
+  <path d="M584 184 l9 -18 H745 l9 18 -9 18 H593 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="669" y="191" text-anchor="middle" class="">0x18</text>
+  <path d="M754 184 l9 -18 H915 l9 18 -9 18 H763 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="839" y="191" text-anchor="middle" class="">0x1c</text>
+  <path d="M924 184 l9 -18 H1085 l9 18 -9 18 H933 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="1009" y="191" text-anchor="middle" class="">0x20</text>
+  <text x="30" y="244">mem_read</text>
+  <path d="M244 225 V251 H329 V251 H414 V225 H499 V225 H584 V251 H669 V251 H754 V251 H839 V251 H924 V251 H1009 V251 H1094" fill="none" stroke="#5de2bf" stroke-width="3"/>
+  <text x="30" y="298">alu_result</text>
+  <path d="M244 292 l9 -18 H405 l9 18 -9 18 H253 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="329" y="299" text-anchor="middle" class="">-16</text>
+  <path d="M414 292 l9 -18 H575 l9 18 -9 18 H423 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="499" y="299" text-anchor="middle" class="">16</text>
+  <path d="M584 292 l9 -18 H745 l9 18 -9 18 H593 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="669" y="299" text-anchor="middle" class="">7</text>
+  <path d="M754 292 l9 -18 H915 l9 18 -9 18 H763 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="839" y="299" text-anchor="middle" class="">20</text>
+  <path d="M924 292 l9 -18 H1085 l9 18 -9 18 H933 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="1009" y="299" text-anchor="middle" class="">0</text>
+  <text x="30" y="352">write_data</text>
+  <path d="M244 346 l9 -18 H405 l9 18 -9 18 H253 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="329" y="353" text-anchor="middle" class="">-16</text>
+  <path d="M414 346 l9 -18 H745 l9 18 -9 18 H423 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="584" y="353" text-anchor="middle" class="">7</text>
+  <path d="M754 346 l9 -18 H915 l9 18 -9 18 H763 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="839" y="353" text-anchor="middle" class="">20</text>
+  <path d="M924 346 l9 -18 H1085 l9 18 -9 18 H933 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="1009" y="353" text-anchor="middle" class="">0</text>
+  <text x="30" y="406">rf.registers[5]</text>
+  <path d="M244 400 l9 -18 H575 l9 18 -9 18 H253 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="414" y="407" text-anchor="middle" class="">0</text>
+  <path d="M584 400 l9 -18 H1085 l9 18 -9 18 H593 Z" fill="#403429" stroke="#ffcc89" stroke-width="1.6"/>
+  <text x="839" y="407" text-anchor="middle" class="edge">7</text>
+  <text x="30" y="460">rf.registers[1]</text>
+  <path d="M244 454 l9 -18 H745 l9 18 -9 18 H253 Z" fill="#182e43" stroke="#59829d" stroke-width="1.6"/>
+  <text x="499" y="461" text-anchor="middle" class="">0</text>
+  <path d="M754 454 l9 -18 H1085 l9 18 -9 18 H763 Z" fill="#403429" stroke="#ffcc89" stroke-width="1.6"/>
+  <text x="924" y="461" text-anchor="middle" class="edge">7</text>
+  <path d="M584 99V486" stroke="#ffcc89" stroke-dasharray="4 6" stroke-width="2"/>
+  <path d="M754 99V486" stroke="#ffcc89" stroke-dasharray="4 6" stroke-width="2"/>
+  <path d="M30 499H1120" stroke="#3a526a"/>
+  <text x="30" y="537" class="edge">65 ns</text><text x="130" y="537" class="note">The load writes 7 into r5. The next instruction reads r5 as its second operand.</text>
+  <text x="30" y="572" class="edge">75 ns</text><text x="130" y="572" class="note">The add writes 0 + 7 into r1. The PC now points to the pointer update.</text>
+</svg>
