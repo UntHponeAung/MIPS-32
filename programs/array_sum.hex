@@ -1,0 +1,18 @@
+// Sum the four words at byte addresses 16, 20, 24 and 28.
+// Only the left column is loaded. PC is hex and the assembly uses decimal.
+// Word     PC    Assembly           Purpose
+00000820 // 00    add r1,r0,r0       sum = 0
+8c020000 // 04    lw  r2,0(r0)       stride = 4
+8c030004 // 08    lw  r3,4(r0)       pointer = 16
+8c040008 // 0c    lw  r4,8(r0)       stop address = 32
+
+// loop
+10640004 // 10    beq r3,r4,done     equal means every element has been read
+8c650000 // 14    lw  r5,0(r3)       load the current element
+00250820 // 18    add r1,r1,r5       add it to the running sum
+00621820 // 1c    add r3,r3,r2       move one word forward
+1000fffb // 20    beq r0,r0,loop     always taken, offset -5 words
+
+// done
+ac010040 // 24    sw  r1,64(r0)      store sum at byte address 64
+1000ffff // 28    beq r0,r0,-1       stay at this PC
