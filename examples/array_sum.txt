@@ -1,0 +1,29 @@
+Step  PC   Word       Next  Effect (decimal values and byte addresses)
+  1   00   00000820   04    add   r1 <- 0  (A=0, B=0)
+  2   04   8c020000   08    lw    r2 <- 4 from byte 0
+  3   08   8c030004   0c    lw    r3 <- 16 from byte 4
+  4   0c   8c040008   10    lw    r4 <- 32 from byte 8
+  5   10   10640004   14    beq   16 == 32  (fall through)
+  6   14   8c650000   18    lw    r5 <- 7 from byte 16
+  7   18   00250820   1c    add   r1 <- 7  (A=0, B=7)
+  8   1c   00621820   20    add   r3 <- 20  (A=16, B=4)
+  9   20   1000fffb   10    beq   0 == 0  (taken)
+ 10   10   10640004   14    beq   20 == 32  (fall through)
+ 11   14   8c650000   18    lw    r5 <- -2 from byte 20
+ 12   18   00250820   1c    add   r1 <- 5  (A=7, B=-2)
+ 13   1c   00621820   20    add   r3 <- 24  (A=20, B=4)
+ 14   20   1000fffb   10    beq   0 == 0  (taken)
+ 15   10   10640004   14    beq   24 == 32  (fall through)
+ 16   14   8c650000   18    lw    r5 <- 9 from byte 24
+ 17   18   00250820   1c    add   r1 <- 14  (A=5, B=9)
+ 18   1c   00621820   20    add   r3 <- 28  (A=24, B=4)
+ 19   20   1000fffb   10    beq   0 == 0  (taken)
+ 20   10   10640004   14    beq   28 == 32  (fall through)
+ 21   14   8c650000   18    lw    r5 <- 4 from byte 28
+ 22   18   00250820   1c    add   r1 <- 18  (A=14, B=4)
+ 23   1c   00621820   20    add   r3 <- 32  (A=28, B=4)
+ 24   20   1000fffb   10    beq   0 == 0  (taken)
+ 25   10   10640004   24    beq   32 == 32  (taken)
+ 26   24   ac010040   28    sw    byte 64 <- 18
+ 27   28   1000ffff   28    beq   0 == 0  (taken)
+PASS array sum = 18
