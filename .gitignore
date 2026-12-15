@@ -1,0 +1,5 @@
+build/
+/cpu.vcd
+.DS_Store
+/core
+/core.*
